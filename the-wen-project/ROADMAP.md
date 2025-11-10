@@ -1,0 +1,3 @@
+- Web UI
+- Live exchange adapters (opt-in)
+- Alerts & dashboards

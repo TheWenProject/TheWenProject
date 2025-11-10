@@ -1,0 +1,22 @@
+services:
+  api:
+    build: .
+    command: uvicorn api.app.main:app --host 0.0.0.0 --port 8080
+    environment:
+      - MODEL_PROVIDER=dummy
+      - WEN_DB_PATH=/data/wen.db
+    volumes:
+      - ./data:/data
+    ports:
+      - "8080:8080"
+
+  worker:
+    build: .
+    command: python worker/run_worker.py
+    environment:
+      - DRY_RUN=true
+      - WEN_DB_PATH=/data/wen.db
+    volumes:
+      - ./data:/data
+    depends_on:
+      - api

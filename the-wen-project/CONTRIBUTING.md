@@ -1,0 +1,4 @@
+- Use issues for bugs and proposals.
+- Keep PRs small and focused.
+- Add logging around critical paths.
+- Stick to dry-run until you have test coverage and manual approvals.
